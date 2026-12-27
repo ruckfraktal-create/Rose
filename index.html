@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Для тебя</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+html,body{margin:0;height:100%;overflow:hidden}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+background:#1f1235;color:#fff0f3;font-family:Georgia,serif;text-align:center}
+svg{width:min(80vw,320px);height:52vh}
+.stem{stroke:#4c9a6a;stroke-width:6;fill:none;stroke-linecap:round;stroke-dasharray:260;stroke-dashoffset:260;animation:draw 1.5s forwards}
+.pop{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:center;animation:pop 1s cubic-bezier(.3,1.5,.5,1) forwards}
+h1{margin:0;padding:0 20px;font-size:30px;opacity:0;animation:fade 1.5s 3.2s forwards}
+p{margin:0;padding:0 28px;font-size:18px;opacity:0;animation:fade 1.5s 4.2s forwards}
+i{position:fixed;top:-20px;width:12px;height:16px;border-radius:80% 0;background:#e8486b;animation:fall linear infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:1;transform:scale(1)}}
+@keyframes fade{to{opacity:1}}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(400deg)}}
+</style>
+</head>
+<body>
+<svg viewBox="0 0 200 300" role="img" aria-label="Роза">
+  <path class="stem" d="M100 290C85 230 115 180 100 110"/>
+  <path class="pop" style="animation-delay:.9s" fill="#4c9a6a" d="M98 220C60 225 40 200 38 185C70 180 95 195 98 220Z"/>
+  <path class="pop" style="animation-delay:1.2s" fill="#4c9a6a" d="M102 185C135 190 160 168 162 150C130 145 105 162 102 185Z"/>
+  <path class="pop" style="animation-delay:1.5s" fill="#a3163f" d="M100 135C45 130 35 80 50 50C70 75 130 75 150 50C165 80 155 130 100 135Z"/>
+  <path class="pop" style="animation-delay:1.9s" fill="#d62853" d="M100 122C60 115 55 75 68 45C90 65 110 65 132 45C145 75 140 115 100 122Z"/>
+  <path class="pop" style="animation-delay:2.3s" fill="#f0577a" d="M100 105C75 100 70 65 85 45Q100 30 115 45C130 65 125 100 100 105Z"/>
+  <path class="pop" style="animation-delay:2.7s" fill="none" stroke="#a3163f" stroke-width="4" stroke-linecap="round" d="M110 75C110 55 85 55 88 72C90 90 120 88 118 65"/>
+</svg>
+<h1>Ты самая лучшая ❤️</h1>
+<p>Спасибо, что ты есть. С тобой каждый мой день становится теплее.</p>
+<script>
+const tg = window.Telegram && window.Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+for (let n = 0; n < 22; n++) {
+  const e = document.createElement('i');
+  e.style.left = Math.random() * 100 + 'vw';
+  e.style.animationDuration = 5 + Math.random() * 5 + 's';
+  e.style.animationDelay = 2.5 + Math.random() * 5 + 's';
+  document.body.appendChild(e);
+}
+</script>
+</body>
+</html>
